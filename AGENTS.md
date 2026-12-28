@@ -129,6 +129,7 @@ src/
       hair.js               # hair styles
       book.js               # the open book he reads
       parts.js              # the character's mesh helpers
+public/logos/               # project logos, served as they are
 tests/                      # node --test files for pure modules
 docs/                       # agent role guides
 portfolio-spec.md           # requirements and design system

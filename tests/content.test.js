@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { profile, avatar, interests, contact } from '../src/data/content.js';
 
 // The room has one zone per interest (portfolio-spec.md ROOM-02).
@@ -65,4 +66,10 @@ test('every book on the shelf has a title and an author, and none is listed twic
 test('a line about a book is short enough for the speech bubble', () => {
   const books = interests.find((i) => i.id === 'books');
   for (const b of [books.reading, ...books.shelf]) assert.ok(!b.about || b.about.split(' ').length <= 22, b.title);
+});
+
+test('every project logo is a file in public/ (CONTENT-06)', () => {
+  const logos = interests.flatMap((i) => i.projects || []).map((p) => p.logo).filter(Boolean);
+  assert.ok(logos.length);
+  for (const l of logos) assert.ok(existsSync(new URL(`../public/${l}`, import.meta.url)), l);
 });

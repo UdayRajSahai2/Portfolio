@@ -3,6 +3,14 @@ import { icon } from './icons.js';
 
 export const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+// a project's own logo (CONTENT-06); decorative, since its name is always beside it
+const projectLogo = (p) => (p.logo ? `<img class="p-logo" src="${esc(p.logo)}" alt="" width="40" height="40" draggable="false" />` : '');
+
+const goLabel = (url, copy) => {
+  if (!url) return copy.soon;
+  return url.startsWith('https://github.com/') ? copy.openProject : copy.openSite;
+};
+
 // the first `limit` projects, then a link to every repository when there is one (CONTENT-04)
 function renderProjects(projects = [], copy, { limit = projects.length, all = '' } = {}) {
   if (!projects.length) return '';
@@ -14,11 +22,11 @@ function renderProjects(projects = [], copy, { limit = projects.length, all = ''
       .map((p) => {
         const tags = (p.tags || []).map((t) => `<li>${esc(t)}</li>`).join('');
         const inner = `
-          <span class="p-name">${esc(p.name)}</span>
+          <span class="p-head">${projectLogo(p)}<span class="p-name">${esc(p.name)}</span></span>
           <span class="p-desc">${esc(p.description)}</span>
           <span class="p-foot">
             <ul class="tags" aria-label="${esc(copy.builtWith)}">${tags}</ul>
-            <span class="p-go">${esc(p.url ? copy.openProject : copy.soon)}</span>
+            <span class="p-go">${esc(goLabel(p.url, copy))}</span>
           </span>`;
         return p.url
           ? `<li><a class="project" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${inner}</a></li>`

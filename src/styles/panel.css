@@ -87,6 +87,16 @@
 a.project:hover {
   background: var(--color-paper-2);
 }
+.p-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.p-logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
 .p-name {
   font-weight: 600;
   font-size: var(--text-lg);
