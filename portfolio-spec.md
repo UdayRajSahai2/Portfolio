@@ -106,6 +106,7 @@ The panel opens as soon as the character arrives; the activity plays alongside i
 | CONTENT-03 | The About panel carries his introduction: full stack developer; lifts weights; reads; a film, TV and anime buff; in a book club; drawn to philosophy, psychology and astronomy; learns by experimenting. It also lists experience and links to each interest. |
 | CONTENT-04 | The Code panel shows at most five projects (`projectLimit`), then a "View all repositories" link with the GitHub logo to his GitHub repositories tab. |
 | CONTENT-05 | The Contact panel marks the email with the Gmail logo and each profile link with its own logo (GitHub, LinkedIn). Logos are inline SVG in the text colour (`currentColor`), never brand colours, and hidden from screen readers; the link text names the destination. |
+| CONTENT-06 | A project may carry its own logo, in its own colours, shown beside its name (`logo` in `content.js`, a file in `public/logos/`). It is hidden from screen readers. The project's link says where it goes: "Open on GitHub" or "Open the site". |
 
 ### Quality
 

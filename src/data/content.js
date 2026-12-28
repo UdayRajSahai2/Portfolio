@@ -4,6 +4,7 @@
 //   - never invent a fact, number, quote or title
 //   - a list left empty does not render
 //   - a project without a `url` shows as "Link coming soon"
+//   - a project's `logo` is a file in public/
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
@@ -182,6 +183,31 @@ export const contact = {
   ],
 };
 
+// The space projects, shown in this order in the Code and Stars panels.
+const spaceProjects = [
+  {
+    name: 'Vicharan',
+    description: 'Vicharan means roaming freely. Fly through the solar system with planets, moons and spacecraft where they really are right now, at true size and distance.',
+    url: 'https://vicharan.udaybuilds.com/',
+    logo: 'logos/vicharan.svg',
+    tags: ['TypeScript', 'three.js'],
+  },
+  {
+    name: 'Avrohan',
+    description: 'Avrohan means descent. Watch Perseverance, Curiosity and InSight land on Mars in 3D, from the top of the atmosphere to the ground, then try landing one yourself.',
+    url: 'https://avrohan.udaybuilds.com/',
+    logo: 'logos/avrohan.svg',
+    tags: ['TypeScript', 'three.js'],
+  },
+  {
+    name: 'Kaksha',
+    description: 'Kaksha means orbit. A console for satellites: a live 3D globe, passes over your own location, close approaches, and how orbits change over time.',
+    url: 'https://github.com/UdayRajSahai2/Kaksha',
+    logo: 'logos/kaksha.svg',
+    tags: ['TypeScript', 'React', 'three.js', 'Fastify', 'PostgreSQL'],
+  },
+];
+
 // Each interest maps to a zone in the room by `id` (see scene/room.js).
 //   points:     short facts, shown as a list
 //   favourites: TODO fill in your own titles; an empty list does not render
@@ -199,6 +225,7 @@ export const interests = [
     allProjects: 'https://github.com/UdayRajSahai2?tab=repositories',
     stack: ['React', 'Next.js', 'Node.js', 'Express', 'C#', '.NET Core', 'GraphQL', 'MongoDB', 'MySQL', 'SQL Server', 'Azure', 'AWS'],
     projects: [
+      ...spaceProjects,
       {
         name: 'Caissa',
         description: 'Free, open-source game review for Chess.com players: a blunder heatmap across your whole library, a weakness report, and puzzles built from your own mistakes.',
@@ -308,6 +335,7 @@ export const interests = [
     blurb: 'Astronomy is the biggest question I know: what is out there, and how did any of it begin.',
     tryIt: 'Click the telescope, or the button below, to look through it.',
     points: ['Astronomy'],
+    projects: spaceProjects,
     sky: {
       open: 'Look through the telescope',
       title: 'Through the telescope',
@@ -345,6 +373,7 @@ export const uiCopy = {
   built: 'Things I built',
   builtWith: 'Built with',
   openProject: 'Open on GitHub',
+  openSite: 'Open the site',
   allProjects: 'View all repositories',
   soon: 'Link coming soon',
   languages: 'Languages on my GitHub',

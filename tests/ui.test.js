@@ -73,3 +73,11 @@ test('a project list without a limit shows every project and no extra link', () 
   assert.equal((html.match(/class="p-name"/g) || []).length, 7);
   assert.ok(!html.includes('all-projects'));
 });
+
+test('a project link says where it goes, and shows its logo when it has one (CONTENT-06)', () => {
+  const show = (p) => renderSection({ id: 'x', label: 'X', blurb: 'b', projects: [{ name: 'P', description: 'd', ...p }] }, ctx);
+  assert.ok(show({ url: 'https://github.com/a/b' }).includes(uiCopy.openProject));
+  const site = show({ url: 'https://example.com/', logo: 'logos/p.svg' });
+  assert.ok(site.includes(uiCopy.openSite) && site.includes('src="logos/p.svg" alt=""'));
+  assert.ok(!show({ url: '' }).includes('<img'));
+});
